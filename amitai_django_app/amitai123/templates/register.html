@@ -1,0 +1,51 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Simple User Creation</title>
+  <link rel="stylesheet" href="{% static 'register.css' %}">
+</head>
+<body>
+  <main class="card" role="main">
+    <h1>Create account</h1>
+
+    <form id="signupForm" autocomplete="off" novalidate>
+      <div class="field">
+        <label for="username">Username</label>
+        <input id="username" name="username" type="text" placeholder="yourusername" required />
+      </div>
+
+      <div class="row">
+        <div class="col field">
+          <label for="password">Password</label>
+          <input id="password" name="password" type="password" placeholder="At least 8 characters" minlength="8" required />
+        </div>
+        <div class="col field">
+          <label for="confirm">Confirm</label>
+          <input id="confirm" name="confirm" type="password" placeholder="Repeat password" minlength="8" required />
+        </div>
+      </div>
+
+      <div class="field small toggle">
+        <input id="showPass" type="checkbox" /> <label for="showPass">Show passwords</label>
+      </div>
+
+      <div class="actions">
+        <button type="submit">Create user</button>
+        <button type="button" id="clearBtn" class="secondary">Clear users</button>
+      </div>
+
+      <div id="message" aria-live="polite"></div>
+    </form>
+
+    <section class="users-list" aria-labelledby="usersHeading">
+      <h2 id="usersHeading" style="font-size:14px;margin:0 0 10px">Saved users</h2>
+      <div id="usersContainer" class="muted">(none)</div>
+    </section>
+  </main>
+
+  <script src="{% static 'register.js' %}"></script>
+</body>
+</html>
